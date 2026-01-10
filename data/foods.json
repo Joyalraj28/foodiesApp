@@ -1,0 +1,338 @@
+[
+  {
+    "id": "br1",
+    "name": "Chicken Biryani",
+    "price": 350,
+    "category": "Biryani & Rice",
+    "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800",
+    "description": "Aromatic basmati rice with tender chicken pieces"
+  },
+  {
+    "id": "br2",
+    "name": "Mutton Biryani",
+    "price": 450,
+    "category": "Biryani & Rice",
+    "image": "https://images.unsplash.com/photo-1642821373181-696a54913e93?w=800",
+    "description": "Rich and flavorful mutton biryani with spices"
+  },
+  {
+    "id": "br3",
+    "name": "Vegetable Biryani",
+    "price": 250,
+    "category": "Biryani & Rice",
+    "image": "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800",
+    "description": "Mixed vegetables with fragrant basmati rice"
+  },
+  {
+    "id": "br4",
+    "name": "Egg Fried Rice",
+    "price": 200,
+    "category": "Biryani & Rice",
+    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
+    "description": "Classic fried rice with scrambled eggs"
+  },
+  {
+    "id": "br5",
+    "name": "Lemon Rice",
+    "price": 150,
+    "category": "Biryani & Rice",
+    "image": "https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=800",
+    "description": "Tangy South Indian lemon rice"
+  },
+  {
+    "id": "c1",
+    "name": "Butter Chicken",
+    "price": 380,
+    "category": "Curries",
+    "image": "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800",
+    "description": "Creamy tomato-based chicken curry"
+  },
+  {
+    "id": "c2",
+    "name": "Chicken Tikka Masala",
+    "price": 400,
+    "category": "Curries",
+    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800",
+    "description": "Grilled chicken in rich masala gravy"
+  },
+  {
+    "id": "c3",
+    "name": "Mutton Curry",
+    "price": 480,
+    "category": "Curries",
+    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800",
+    "description": "Traditional spicy mutton curry"
+  },
+  {
+    "id": "c4",
+    "name": "Dal Tadka",
+    "price": 180,
+    "category": "Curries",
+    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800",
+    "description": "Yellow lentils tempered with spices"
+  },
+  {
+    "id": "c5",
+    "name": "Paneer Butter Masala",
+    "price": 320,
+    "category": "Curries",
+    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800",
+    "description": "Cottage cheese in creamy tomato gravy"
+  },
+  {
+    "id": "c6",
+    "name": "Palak Paneer",
+    "price": 300,
+    "category": "Curries",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800",
+    "description": "Spinach curry with cottage cheese cubes"
+  },
+  {
+    "id": "sf1",
+    "name": "Samosa (2 pcs)",
+    "price": 60,
+    "category": "Street Food",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800",
+    "description": "Crispy pastry filled with spiced potatoes"
+  },
+  {
+    "id": "sf2",
+    "name": "Vada Pav",
+    "price": 50,
+    "category": "Street Food",
+    "image": "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800",
+    "description": "Mumbai's famous potato fritter in bun"
+  },
+  {
+    "id": "sf3",
+    "name": "Pani Puri (6 pcs)",
+    "price": 80,
+    "category": "Street Food",
+    "image": "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=800",
+    "description": "Crispy puris with tangy water"
+  },
+  {
+    "id": "sf4",
+    "name": "Dosa",
+    "price": 120,
+    "category": "Street Food",
+    "image": "https://images.unsplash.com/photo-1630383249896-424e482df921?w=800",
+    "description": "Crispy South Indian crepe"
+  },
+  {
+    "id": "sf5",
+    "name": "Masala Dosa",
+    "price": 150,
+    "category": "Street Food",
+    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=800",
+    "description": "Dosa filled with spiced potato masala"
+  },
+  {
+    "id": "sf6",
+    "name": "Idli (3 pcs)",
+    "price": 80,
+    "category": "Street Food",
+    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800",
+    "description": "Steamed rice cakes with chutney"
+  },
+  {
+    "id": "b1",
+    "name": "Naan",
+    "price": 40,
+    "category": "Breads",
+    "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800",
+    "description": "Soft leavened flatbread"
+  },
+  {
+    "id": "b2",
+    "name": "Garlic Naan",
+    "price": 60,
+    "category": "Breads",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800",
+    "description": "Naan topped with garlic and butter"
+  },
+  {
+    "id": "b3",
+    "name": "Butter Naan",
+    "price": 50,
+    "category": "Breads",
+    "image": "https://images.unsplash.com/photo-1619888312680-8e0c4b6c1c0e?w=800",
+    "description": "Naan brushed with butter"
+  },
+  {
+    "id": "b4",
+    "name": "Roti",
+    "price": 25,
+    "category": "Breads",
+    "image": "https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=800",
+    "description": "Whole wheat flatbread"
+  },
+  {
+    "id": "b5",
+    "name": "Paratha",
+    "price": 45,
+    "category": "Breads",
+    "image": "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=800",
+    "description": "Layered flatbread"
+  },
+  {
+    "id": "b6",
+    "name": "Kulcha",
+    "price": 55,
+    "category": "Breads",
+    "image": "https://images.unsplash.com/photo-1619888312680-8e0c4b6c1c0e?w=800",
+    "description": "Soft leavened bread"
+  },
+  {
+    "id": "sw1",
+    "name": "Gulab Jamun (2 pcs)",
+    "price": 80,
+    "category": "Sweets & Desserts",
+    "image": "https://images.unsplash.com/photo-1618897996318-5a901fa6ca71?w=800",
+    "description": "Deep-fried milk dumplings in sugar syrup"
+  },
+  {
+    "id": "sw2",
+    "name": "Rasgulla (2 pcs)",
+    "price": 70,
+    "category": "Sweets & Desserts",
+    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800",
+    "description": "Soft cottage cheese balls in syrup"
+  },
+  {
+    "id": "sw3",
+    "name": "Kheer",
+    "price": 120,
+    "category": "Sweets & Desserts",
+    "image": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=800",
+    "description": "Rice pudding with cardamom"
+  },
+  {
+    "id": "sw4",
+    "name": "Jalebi",
+    "price": 90,
+    "category": "Sweets & Desserts",
+    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800",
+    "description": "Crispy sweet spirals in sugar syrup"
+  },
+  {
+    "id": "sw5",
+    "name": "Kulfi",
+    "price": 100,
+    "category": "Sweets & Desserts",
+    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800",
+    "description": "Traditional Indian ice cream"
+  },
+  {
+    "id": "bv1",
+    "name": "Masala Chai",
+    "price": 40,
+    "category": "Beverages",
+    "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=800",
+    "description": "Spiced Indian tea"
+  },
+  {
+    "id": "bv2",
+    "name": "Lassi",
+    "price": 80,
+    "category": "Beverages",
+    "image": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800",
+    "description": "Sweet yogurt drink"
+  },
+  {
+    "id": "bv3",
+    "name": "Mango Lassi",
+    "price": 100,
+    "category": "Beverages",
+    "image": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800",
+    "description": "Mango flavored yogurt drink"
+  },
+  {
+    "id": "bv4",
+    "name": "Fresh Lime Soda",
+    "price": 60,
+    "category": "Beverages",
+    "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800",
+    "description": "Refreshing lime and soda"
+  },
+  {
+    "id": "bv5",
+    "name": "Buttermilk",
+    "price": 50,
+    "category": "Beverages",
+    "image": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=800",
+    "description": "Spiced yogurt drink"
+  },
+  {
+    "id": "ap1",
+    "name": "Chicken 65",
+    "price": 280,
+    "category": "Appetizers",
+    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=800",
+    "description": "Spicy deep-fried chicken"
+  },
+  {
+    "id": "ap2",
+    "name": "Paneer Tikka",
+    "price": 250,
+    "category": "Appetizers",
+    "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800",
+    "description": "Grilled cottage cheese cubes"
+  },
+  {
+    "id": "ap3",
+    "name": "Chicken Tikka",
+    "price": 300,
+    "category": "Appetizers",
+    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=800",
+    "description": "Marinated grilled chicken"
+  },
+  {
+    "id": "ap4",
+    "name": "Vegetable Pakora",
+    "price": 120,
+    "category": "Appetizers",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800",
+    "description": "Mixed vegetable fritters"
+  },
+  {
+    "id": "ap5",
+    "name": "Onion Bhaji",
+    "price": 100,
+    "category": "Appetizers",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800",
+    "description": "Crispy onion fritters"
+  },
+  {
+    "id": "sf1",
+    "name": "Fish Curry",
+    "price": 420,
+    "category": "Seafood",
+    "image": "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800",
+    "description": "Traditional fish curry with coconut"
+  },
+  {
+    "id": "sf2",
+    "name": "Prawn Masala",
+    "price": 480,
+    "category": "Seafood",
+    "image": "https://images.unsplash.com/photo-1633504581786-316c8002b1b9?w=800",
+    "description": "Spicy prawn curry"
+  },
+  {
+    "id": "sf3",
+    "name": "Fish Fry",
+    "price": 380,
+    "category": "Seafood",
+    "image": "https://images.unsplash.com/photo-1534766438357-2b18525e6e1d?w=800",
+    "description": "Crispy fried fish"
+  },
+  {
+    "id": "sf4",
+    "name": "Crab Curry",
+    "price": 550,
+    "category": "Seafood",
+    "image": "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800",
+    "description": "Sri Lankan style crab curry"
+  }
+]

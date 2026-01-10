@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1",
+    "name": "Biryani & Rice",
+    "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800"
+  },
+  {
+    "id": "2",
+    "name": "Curries",
+    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800"
+  },
+  {
+    "id": "3",
+    "name": "Street Food",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800"
+  },
+  {
+    "id": "4",
+    "name": "Breads",
+    "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800"
+  },
+  {
+    "id": "5",
+    "name": "Sweets & Desserts",
+    "image": "https://images.unsplash.com/photo-1618897996318-5a901fa6ca71?w=800"
+  },
+  {
+    "id": "6",
+    "name": "Beverages",
+    "image": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=800"
+  },
+  {
+    "id": "7",
+    "name": "Appetizers",
+    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=800"
+  },
+  {
+    "id": "8",
+    "name": "Seafood",
+    "image": "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800"
+  }
+]
