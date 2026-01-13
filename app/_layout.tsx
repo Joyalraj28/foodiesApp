@@ -6,7 +6,8 @@ import { ThemeProvider, useTheme } from "@/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
+import { Alert, BackHandler, Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import CartScreen from "./screens/CartScreen";
 import CheckoutScreen from "./screens/CheckoutScreen";
@@ -40,6 +41,25 @@ function HomeTabNavigator() {
 
 // Main Bottom Tab Navigator
 export default function RootLayout() {
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+
+    const backAction = () => {
+      Alert.alert("Exit App", "Do you want to exit?", [
+        { text: "Cancel", style: "cancel" },
+        { text: "Yes", onPress: () => BackHandler.exitApp() },
+      ]);
+      return true; // prevent default behavior
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, []);
+
   return (
     <SafeAreaProvider>
       <ThemeProvider>
