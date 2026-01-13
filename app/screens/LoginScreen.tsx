@@ -27,12 +27,19 @@ type Props = NativeStackScreenProps<RootStackParmList, "Login">;
  * - Firebase authentication
  * - Navigate to home after login
  */
+/**
+ * LOGIN SCREEN
+ *
+ * Allows existing users to sign in with email and password.
+ * Includes "Forgot Password" functionality and a link to the Sign Up screen.
+ */
 const LoginScreen = ({ route, navigation }: Props) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const { login, resetPassword } = useAuth();
+  const { login, resetPassword } = useAuth(); // Auth hook for sign-in
 
+  // Handle Login button press
   const handleLogin = async () => {
     if (!email || !password) {
       Alert.alert("Error", "Please enter email and password");
@@ -44,6 +51,7 @@ const LoginScreen = ({ route, navigation }: Props) => {
     setLoading(false);
 
     if (result.success) {
+      // Navigate to Home screen on success
       navigation.replace(ScreenName.MainTabs, {});
     } else {
       Alert.alert("Login Failed", result.error || "An error occurred");
@@ -54,6 +62,7 @@ const LoginScreen = ({ route, navigation }: Props) => {
     navigation.navigate(ScreenName.SignUpScreen, {});
   };
 
+  // Trigger password reset email
   const handleForgotPassword = async () => {
     if (!email) {
       Alert.alert("Error", "Please enter your email address");
@@ -73,28 +82,37 @@ const LoginScreen = ({ route, navigation }: Props) => {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={[styles.container, { backgroundColor: COLORS.background }]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
+        {/* Logo and Welcome Text */}
         <View style={styles.logoContainer}>
           <Image
             source={require("../../assets/images/icon.png")}
             style={styles.logoImage}
             resizeMode="contain"
           />
-          <Text style={styles.title}>Welcome Back</Text>
-          <Text style={styles.subtitle}>Sign in to continue</Text>
+          <Text style={[styles.title, { color: COLORS.text }]}>
+            Welcome Back !!!
+          </Text>
+          <Text style={[styles.subtitle, { color: COLORS.textSecondary }]}>
+            Sign in to continue
+          </Text>
         </View>
 
-        <View style={styles.formContainer}>
+        {/* Login Form */}
+        <View style={[styles.formContainer, { backgroundColor: COLORS.card }]}>
           <View style={styles.inputContainer}>
-            <Text style={styles.label}>Email</Text>
+            <Text style={[styles.label, { color: COLORS.text }]}>Email</Text>
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                { color: COLORS.text, borderColor: COLORS.border },
+              ]}
               placeholder="Enter your email"
               placeholderTextColor={COLORS.textSecondary || "#999"}
               value={email}
@@ -107,9 +125,12 @@ const LoginScreen = ({ route, navigation }: Props) => {
           </View>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.label}>Password</Text>
+            <Text style={[styles.label, { color: COLORS.text }]}>Password</Text>
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                { color: COLORS.text, borderColor: COLORS.border },
+              ]}
               placeholder="Enter your password"
               placeholderTextColor={COLORS.textSecondary || "#999"}
               value={password}
@@ -121,16 +142,26 @@ const LoginScreen = ({ route, navigation }: Props) => {
             />
           </View>
 
+          {/* Forgot Password Link */}
           <TouchableOpacity
             style={styles.forgotPassword}
             onPress={() => navigation.navigate(ScreenName.ForgotPassword, {})}
             disabled={loading}
           >
-            <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+            <Text
+              style={[styles.forgotPasswordText, { color: COLORS.primary }]}
+            >
+              Forgot Password?
+            </Text>
           </TouchableOpacity>
 
+          {/* Login Button */}
           <TouchableOpacity
-            style={[styles.loginButton, loading && styles.loginButtonDisabled]}
+            style={[
+              styles.loginButton,
+              loading && styles.loginButtonDisabled,
+              { backgroundColor: COLORS.primary },
+            ]}
             onPress={handleLogin}
             disabled={loading}
           >
@@ -141,10 +172,15 @@ const LoginScreen = ({ route, navigation }: Props) => {
             )}
           </TouchableOpacity>
 
+          {/* Sign Up Link */}
           <View style={styles.signupContainer}>
-            <Text style={styles.signupText}>Don't have an account? </Text>
+            <Text style={[styles.signupText, { color: COLORS.textSecondary }]}>
+              Don't have an account?{" "}
+            </Text>
             <TouchableOpacity onPress={handleSignUp} disabled={loading}>
-              <Text style={styles.signupLink}>Sign Up</Text>
+              <Text style={[styles.signupLink, { color: COLORS.primary }]}>
+                Sign Up
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

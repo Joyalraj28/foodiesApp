@@ -4,120 +4,54 @@ A modern food ordering mobile application built with React Native and Expo. This
 
 ## Features
 
-- **User Authentication**: Sign up, login, and forgot password functionality
-- **Food Browsing**: Browse food items by categories
-- **Shopping Cart**: Add, remove, and manage cart items
-- **Order Management**: Place orders, view order history, and track order status
-- **User Profile**: Manage personal information and settings
-- **Firebase Integration**: Real-time database and authentication
+- **User Authentication**: Sign up, login, and forgot password functionality powered by Firebase.
+- **Dark Mode**: Fully implemented dark/light theme toggle that persists across app restarts.
+- **Food Browsing**: Browse a variety of food items organized by category.
+- **Shopping Cart**: Real-time cart management (add, update quantity, remove).
+- **Checkout & Orders**: Seamless checkout process with order history tracking.
+- **Developer Mode**: A hidden setting to enable data seeding and debugging tools for developers.
+- **Persistent Settings**: User preferences like Theme and Developer Mode are saved using `AsyncStorage`.
 
 ## Tech Stack
 
-- **Framework**: React Native with Expo
-- **Language**: TypeScript
-- **Backend**: Firebase (Firestore, Authentication)
-- **State Management**: React Context
-- **Navigation**: Expo Router
-- **Styling**: Custom theme with constants
+- **Framework**: React Native with Expo (SDK 51+)
+- **Language**: TypeScript for better developer experience.
+- **Backend**: Firebase (Firestore for data, Auth for users).
+- **State Management**: React Context (Auth, Cart, Theme).
+- **Navigation**: Native Stack and Bottom Tabs integration.
+- **Styling**: Dynamic theme-based styling with centralized constants.
 
 ## Project Structure
 
 ```
 app/
-├── _layout.tsx          # Root layout
-├── components/          # Reusable components
-├── screens/             # App screens
-│   ├── HomeScreen.tsx
-│   ├── FoodListScreen.tsx
-│   ├── CartScreen.tsx
-│   ├── CheckoutScreen.tsx
-│   ├── OrderHistoryScreen.tsx
-│   ├── ProfileScreen.tsx
-│   ├── LoginScreen.tsx
-│   ├── SignUpScreen.tsx
-│   └── ForgotPasswordScreen.tsx
-assets/                  # Images and static assets
-components/              # Shared components
-config/                  # Firebase configuration
-constants/               # App constants, themes, types
-context/                 # React contexts (Cart, Auth)
-data/                    # Static data files
-hooks/                   # Custom React hooks
+├── (tabs)/              # Main tab-based navigation
+├── screens/             # Core screen components
+│   ├── HomeScreen.tsx   # Category selection
+│   ├── FoodListScreen.tsx # Items per category
+│   ├── CartScreen.tsx   # Shopping cart
+│   ├── CheckoutScreen.tsx # Order placement
+│   ├── ProfileScreen.tsx # User profile & dev tools
+│   └── ...              # Auth and Legal screens
+├── context/             # App-wide state (Auth, Cart, Theme)
+├── hooks/               # Custom hooks for Firestore, Auth, and Orders
+├── constants/           # Centralized theme and configuration
+└── ...
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or later)
-- npm or yarn
-- Expo CLI
-- Android Studio (for Android emulator) or Xcode (for iOS simulator)
+- Node.js (v18+)
+- Expo Go app on your phone or an Emulator (Android/iOS)
+- Firebase Project (Configured in `.env`)
 
-### Installation
+### Installation & Launch
 
-1. Clone the repository:
-
-   ```bash
-   git clone <repository-url>
-   cd foodiesApp
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Set up Firebase:
-
-   ### Firebase Setup
-
-   1. **Create a Firebase Project**:
-
-      - Go to [Firebase Console](https://console.firebase.google.com/)
-      - Click "Create a project" or "Add project"
-      - Enter project name (e.g., "foodoesapp")
-      - Enable Google Analytics if desired
-      - Choose your Google account
-
-   2. **Enable Authentication**:
-
-      - In your Firebase project, go to "Authentication" in the left sidebar
-      - Click "Get started"
-      - Go to "Sign-in method" tab
-      - Enable "Email/Password" provider
-      - Optionally enable other providers like Google, Facebook, etc.
-
-   3. **Set up Firestore Database**:
-
-      - Go to "Firestore Database" in the left sidebar
-      - Click "Create database"
-      - Choose "Start in test mode" for development (you can change rules later)
-      - Select a location for your database
-
-   4. **Get Firebase Configuration**:
-
-      - Go to "Project settings" (gear icon)
-      - Scroll down to "Your apps" section
-      - Click "Add app" and select the web icon (</>)
-      - Register your app with a nickname
-      - Copy the config object and paste it into your `.env` file as shown below
-
-   5. **Configure Environment Variables**:
-      - Create a `.env` file in the root directory
-      - Add your Firebase config values:
-
-4. Start the development server:
-
-   ```bash
-   npx expo start
-   ```
-
-5. Run on device/emulator:
-   - Press `a` for Android
-   - Press `i` for iOS
-   - Scan QR code with Expo Go app
+1. **Install Dependencies**: `npm install`
+2. **Setup Environment**: Create a `.env` file from the template provided below.
+3. **Launch Project**: `npx expo start`
 
 ## Scripts
 
@@ -127,39 +61,26 @@ hooks/                   # Custom React hooks
 - `npm run ios` - Run on iOS simulator
 - `npm run web` - Run on web browser
 
-## Environment Setup
+## Configuration (.env)
 
-Create a `.env` file in the root directory with your Firebase configuration:
+Create a `.env` file in the root directory:
 
 ```env
-EXPO_PUBLIC_FIREBASE_API_KEY=your_api_key
-EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
-EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
-EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+EXPO_PUBLIC_FIREBASE_API_KEY=your_key
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_domain
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_id
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_bucket
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_id
 EXPO_PUBLIC_FIREBASE_APP_ID=your_app_id
 ```
 
-## Testing with Dummy Data
+## Testing & Data Seeding
 
-The app includes a data seeding feature to populate your Firestore database with sample food categories and items for testing purposes.
+The app includes a robust data seeding tool to help you get started quickly.
 
-### How to Seed Dummy Data
-
-1. **Start the App**: Run `npx expo start` and open the app
-2. **Login/Sign Up**: Create an account or log in
-3. **Navigate to Profile**: Go to the Profile screen from the bottom navigation
-4. **Seed Data**: Look for the "Seed Data" button in the profile section
-5. **Tap to Import**: Press the button to import sample categories and food items
-6. **Confirmation**: You'll see an alert confirming the import was successful
-
-The seeding process will add:
-
-- Food categories (e.g., Pizza, Burgers, Desserts)
-- Sample food items with prices, descriptions, and images
-- All data is stored in your Firestore database
-
-**Note**: This feature is intended for development/testing only. Remove or disable it in production builds.
+1. **Enable Developer Mode**: Go to **Profile -> Settings** and toggle **Developer Mode**.
+2. **Import Data**: Return to the **Profile** screen. A new "Developer Tools" section will appear.
+3. **Seed Database**: Tap **Seed All Data** to populate Firestore with sample categories and food items.
 
 ## Contributing
 

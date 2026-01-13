@@ -1,8 +1,8 @@
 import ForgotPasswordScreen from "@/app/screens/ForgotPasswordScreen";
 import { RootStackParmList, TabParamList } from "@/constants/RootStackParmList";
 import ScreenName from "@/constants/ScreenName";
-import { COLORS } from "@/constants/theme";
 import { CartContext, CartProvider } from "@/context/CartContext";
+import { ThemeProvider, useTheme } from "@/context/ThemeContext";
 import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -39,8 +39,70 @@ function HomeTabNavigator() {
 }
 
 // Main Bottom Tab Navigator
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider>
+        <RootLayoutNav />
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
+
+function RootLayoutNav() {
+  return (
+    <CartProvider>
+      <Stack.Navigator
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        <Stack.Screen name={ScreenName.MainTabs} component={MainTabs} />
+
+        <Stack.Screen name={ScreenName.LoginScreen} component={LoginScreen} />
+
+        <Stack.Screen name={ScreenName.SignUpScreen} component={SignUpScreen} />
+
+        <Stack.Screen
+          name={ScreenName.ForgotPassword}
+          component={ForgotPasswordScreen}
+        />
+
+        <Stack.Screen
+          name={ScreenName.CheckoutScreen}
+          component={CheckoutScreen}
+        />
+
+        <Stack.Screen
+          name={ScreenName.OrderSuccessScreen}
+          component={OrderSuccessScreen}
+          options={{ gestureEnabled: false, headerShown: false }}
+        />
+
+        <Stack.Screen
+          name={ScreenName.OrderHistoryScreen}
+          component={OrderHistoryScreen}
+        />
+
+        <Stack.Screen
+          name={ScreenName.LegalContentScreen}
+          component={require("./screens/LegalContentScreen").default}
+          options={{ headerShown: true }}
+        />
+
+        <Stack.Screen
+          name={ScreenName.SettingsScreen}
+          component={require("./screens/SettingsScreen").default}
+          options={{ title: "Settings", headerShown: true }}
+        />
+      </Stack.Navigator>
+    </CartProvider>
+  );
+}
+
 function MainTabs() {
   const { cart } = useContext(CartContext);
+  const { colors } = useTheme();
 
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const badgeValue =
@@ -49,11 +111,11 @@ function MainTabs() {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: COLORS.primary || "#007AFF",
-        tabBarInactiveTintColor: COLORS.textSecondary || "#999",
+        tabBarActiveTintColor: colors.tint,
+        tabBarInactiveTintColor: colors.tabIconDefault,
         tabBarStyle: {
-          backgroundColor: COLORS.card || "#FFFFFF",
-          borderTopColor: COLORS.border || "#E0E0E0",
+          backgroundColor: colors.card,
+          borderTopColor: colors.border,
           paddingBottom: 15,
           paddingTop: 5,
           height: 70,
@@ -93,49 +155,5 @@ function MainTabs() {
         }}
       />
     </Tab.Navigator>
-  );
-}
-
-export default function RootLayout() {
-  return (
-    <SafeAreaProvider>
-      <CartProvider>
-        <Stack.Navigator
-          screenOptions={{
-            headerShown: false,
-          }}
-        >
-          <Stack.Screen name={ScreenName.MainTabs} component={MainTabs} />
-
-          <Stack.Screen name={ScreenName.LoginScreen} component={LoginScreen} />
-
-          <Stack.Screen
-            name={ScreenName.SignUpScreen}
-            component={SignUpScreen}
-          />
-
-          <Stack.Screen
-            name={ScreenName.ForgotPassword}
-            component={ForgotPasswordScreen}
-          />
-
-          <Stack.Screen
-            name={ScreenName.CheckoutScreen}
-            component={CheckoutScreen}
-          />
-
-          <Stack.Screen
-            name={ScreenName.OrderSuccessScreen}
-            component={OrderSuccessScreen}
-            options={{ gestureEnabled: false, headerShown: false }}
-          />
-
-          <Stack.Screen
-            name={ScreenName.OrderHistoryScreen}
-            component={OrderHistoryScreen}
-          />
-        </Stack.Navigator>
-      </CartProvider>
-    </SafeAreaProvider>
   );
 }

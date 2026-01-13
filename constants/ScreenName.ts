@@ -11,6 +11,9 @@ export enum ScreenName {
   CheckoutScreen = "Checkout",
   OrderHistoryScreen = "OrderHistory",
   OrderSuccessScreen = "OrderSuccess",
+  AboutScreen = "About",
+  LegalContentScreen = "LegalContent",
+  SettingsScreen = "Settings",
 }
 
 export default ScreenName;

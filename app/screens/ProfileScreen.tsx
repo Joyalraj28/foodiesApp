@@ -1,10 +1,14 @@
-import { TabParamList } from "@/constants/RootStackParmList";
+import { RootStackParmList, TabParamList } from "@/constants/RootStackParmList";
 import ScreenName from "@/constants/ScreenName";
 import { COLORS, RADIUS, SPACING } from "@/constants/theme";
+import { useTheme } from "@/context/ThemeContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useDataSeeding } from "@/hooks/useDataSeeding";
 import { useFirestore } from "@/hooks/useFirestore";
+import { Ionicons } from "@expo/vector-icons";
 import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import { CompositeScreenProps } from "@react-navigation/native";
+import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -19,7 +23,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // Parameter types
-type Props = BottomTabScreenProps<TabParamList, "Profile">;
+type Props = CompositeScreenProps<
+  BottomTabScreenProps<TabParamList, "Profile">,
+  NativeStackScreenProps<RootStackParmList>
+>;
 
 /**
  * Profile screen:
@@ -33,6 +40,7 @@ const Profile = ({ navigation }: Props) => {
   const { setDocument, getDocument } = useFirestore(); // Added getDocument
   const { user, logout, updateUserName } = useAuth();
   const { seedFromJSON } = useDataSeeding(); // Restored seedFromJSON
+  const { colors } = useTheme();
   const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState("");
@@ -139,76 +147,76 @@ const Profile = ({ navigation }: Props) => {
   const menuItems = [
     {
       id: "1",
-      icon: "📝",
+      icon: (
+        <Ionicons style={styles.menuIcon} name="list" color={colors.text} />
+      ),
       title: "Order History",
       onPress: () => {
-        // @ts-ignore
         navigation.navigate(ScreenName.OrderHistoryScreen, {});
       },
     },
     {
       id: "2",
-      icon: "📍",
-      title: "Delivery Addresses",
+      icon: (
+        <Ionicons style={styles.menuIcon} name="settings" color={colors.text} />
+      ),
+      title: "Settings",
       onPress: () => {
-        // Navigate to addresses
-        console.log("Delivery Addresses");
+        // Navigate to settings
+        navigation.navigate(ScreenName.SettingsScreen, {});
       },
     },
     {
       id: "3",
-      icon: "💳",
-      title: "Payment Methods",
+      icon: (
+        <Ionicons style={styles.menuIcon} name="help" color={colors.text} />
+      ),
+      title: "Help & Support",
       onPress: () => {
-        // Navigate to payment methods
-        console.log("Payment Methods");
+        // Navigate to help
+        navigation.navigate(ScreenName.LegalContentScreen, { type: "help" });
       },
     },
     {
       id: "4",
-      icon: "⚙️",
-      title: "Settings",
-      onPress: () => {
-        // Navigate to settings
-        console.log("Settings");
-      },
-    },
-    {
-      id: "5",
-      icon: "❓",
-      title: "Help & Support",
-      onPress: () => {
-        // Navigate to help
-        console.log("Help & Support");
-      },
-    },
-    {
-      id: "6",
-      icon: "ℹ️",
+      icon: (
+        <Ionicons
+          style={styles.menuIcon}
+          name="information"
+          color={colors.text}
+        />
+      ),
       title: "About",
       onPress: () => {
         // Navigate to about
-        console.log("About");
+        navigation.navigate(ScreenName.LegalContentScreen, { type: "about" });
       },
     },
   ];
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top"]}>
-      <ScrollView style={styles.container}>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: colors.background }]}
+      edges={["top"]}
+    >
+      <ScrollView
+        style={[styles.container, { backgroundColor: colors.background }]}
+      >
         {loading ? (
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={COLORS.primary} />
+            <ActivityIndicator size="large" color={colors.tint} />
           </View>
         ) : !user ? (
           // Guest View
           <View style={styles.guestContainer}>
-            <Text style={styles.guestTitle}>Welcome to Foodies!</Text>
-            <Text style={styles.guestSubtitle}>
+            <Text style={[styles.guestTitle, { color: colors.text }]}>
+              Welcome to Foodies!
+            </Text>
+            <Text style={[styles.guestSubtitle, { color: colors.text }]}>
               Log in to view your profile, orders, and saved addresses.
             </Text>
             <TouchableOpacity
-              style={styles.loginButton}
+              style={[styles.loginButton, { backgroundColor: colors.tint }]}
               onPress={() =>
                 navigation.getParent()?.navigate(ScreenName.LoginScreen, {})
               }
@@ -216,19 +224,26 @@ const Profile = ({ navigation }: Props) => {
               <Text style={styles.loginButtonText}>Login</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={styles.signupButton}
+              style={[styles.signupButton, { borderColor: colors.tint }]}
               onPress={() =>
                 navigation.getParent()?.navigate(ScreenName.SignUpScreen, {})
               }
             >
-              <Text style={styles.signupButtonText}>Create Account</Text>
+              <Text style={[styles.signupButtonText, { color: colors.tint }]}>
+                Create Account
+              </Text>
             </TouchableOpacity>
           </View>
         ) : (
           <>
             {/* User Info Card */}
-            <View style={styles.userCard}>
-              <View style={styles.avatarContainer}>
+            <View style={[styles.userCard, { backgroundColor: colors.card }]}>
+              <View
+                style={[
+                  styles.avatarContainer,
+                  { backgroundColor: colors.tint },
+                ]}
+              >
                 <Text style={styles.avatarText}>
                   {userProfile?.name?.charAt(0).toUpperCase() || "U"}
                 </Text>
@@ -236,75 +251,74 @@ const Profile = ({ navigation }: Props) => {
 
               {isEditing ? (
                 <TextInput
-                  style={styles.nameInput}
+                  style={[
+                    styles.nameInput,
+                    { color: colors.text, borderBottomColor: colors.tint },
+                  ]}
                   value={editName}
                   onChangeText={setEditName}
                   placeholder="Enter Name"
+                  placeholderTextColor={colors.text}
                   autoFocus
                 />
               ) : (
-                <Text style={styles.userName}>
+                <Text style={[styles.userName, { color: colors.text }]}>
                   {userProfile?.name || "User"}
                 </Text>
               )}
 
-              <Text style={styles.userEmail}>{userProfile?.email || ""}</Text>
+              <Text style={[styles.userEmail, { color: colors.text }]}>
+                {userProfile?.email || ""}
+              </Text>
 
               <TouchableOpacity
-                style={styles.editButton}
+                style={[styles.editButton, { borderColor: colors.tint }]}
                 onPress={handleEditToggle}
               >
-                <Text style={styles.editButtonText}>
+                <Text style={[styles.editButtonText, { color: colors.tint }]}>
                   {isEditing ? "Save Profile" : "Edit Profile"}
-                </Text>
-              </TouchableOpacity>
-
-              {/* Seed Data Button */}
-              <TouchableOpacity
-                style={[
-                  styles.editButton,
-                  { marginTop: 10, borderColor: COLORS.success || "green" },
-                ]}
-                onPress={handleSeedFromJSON}
-              >
-                <Text
-                  style={[
-                    styles.editButtonText,
-                    { color: COLORS.success || "green" },
-                  ]}
-                >
-                  Seed Data
                 </Text>
               </TouchableOpacity>
             </View>
 
             {/* Menu Items */}
-            <View style={styles.menuContainer}>
+            <View
+              style={[styles.menuContainer, { backgroundColor: colors.card }]}
+            >
               {menuItems.map((item) => (
                 <TouchableOpacity
                   key={item.id}
-                  style={styles.menuItem}
+                  style={[
+                    styles.menuItem,
+                    { borderBottomColor: colors.border },
+                  ]}
                   onPress={item.onPress}
                 >
                   <View style={styles.menuItemLeft}>
-                    <Text style={styles.menuIcon}>{item.icon}</Text>
-                    <Text style={styles.menuTitle}>{item.title}</Text>
+                    {item.icon}
+                    <Text style={[styles.menuTitle, { color: colors.text }]}>
+                      {item.title}
+                    </Text>
                   </View>
-                  <Text style={styles.menuArrow}>›</Text>
+                  <Text style={[styles.menuArrow, { color: colors.icon }]}>
+                    ›
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
 
             {/* Logout Button */}
             <TouchableOpacity
-              style={styles.logoutButton}
+              style={[styles.logoutButton, { backgroundColor: colors.danger }]}
               onPress={handleLogout}
             >
               <Text style={styles.logoutButtonText}>Logout</Text>
             </TouchableOpacity>
 
             {/* App Version */}
-            <Text style={styles.versionText}>Version 1.0.0</Text>
+            <Text style={[styles.versionText, { color: colors.text }]}>
+              Version 1.0.0
+            </Text>
           </>
         )}
       </ScrollView>
@@ -317,11 +331,9 @@ export default Profile;
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: COLORS.background,
   },
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
   },
   loadingContainer: {
     flex: 1,
@@ -330,7 +342,6 @@ const styles = StyleSheet.create({
     minHeight: 300,
   },
   userCard: {
-    backgroundColor: COLORS.card,
     margin: SPACING.md,
     borderRadius: RADIUS.md,
     padding: SPACING.lg,
@@ -345,7 +356,6 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: COLORS.primary,
     justifyContent: "center",
     alignItems: "center",
     marginBottom: SPACING.md,
@@ -358,22 +368,18 @@ const styles = StyleSheet.create({
   nameInput: {
     fontSize: 22,
     fontWeight: "700",
-    color: COLORS.text,
     marginBottom: SPACING.xs,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.primary,
     minWidth: 150,
     textAlign: "center",
   },
   userName: {
     fontSize: 22,
     fontWeight: "700",
-    color: COLORS.text,
     marginBottom: SPACING.xs,
   },
   userEmail: {
     fontSize: 14,
-    color: COLORS.textSecondary,
     marginBottom: SPACING.md,
   },
   editButton: {
@@ -381,15 +387,12 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.sm,
     borderRadius: RADIUS.sm,
     borderWidth: 1,
-    borderColor: COLORS.primary,
   },
   editButtonText: {
-    color: COLORS.primary,
     fontSize: 14,
     fontWeight: "600",
   },
   menuContainer: {
-    backgroundColor: COLORS.card,
     margin: SPACING.md,
     marginTop: 0,
     borderRadius: RADIUS.md,
@@ -406,7 +409,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     padding: SPACING.md,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
   },
   menuItemLeft: {
     flexDirection: "row",
@@ -427,7 +429,6 @@ const styles = StyleSheet.create({
     fontWeight: "300",
   },
   logoutButton: {
-    backgroundColor: COLORS.danger,
     margin: SPACING.md,
     marginTop: SPACING.lg,
     padding: SPACING.md,
@@ -454,12 +455,10 @@ const styles = StyleSheet.create({
   guestTitle: {
     fontSize: 24,
     fontWeight: "bold",
-    color: COLORS.text,
     marginBottom: SPACING.md,
   },
   guestSubtitle: {
     fontSize: 16,
-    color: COLORS.textSecondary,
     textAlign: "center",
     marginBottom: SPACING.xl * 2,
     lineHeight: 24,

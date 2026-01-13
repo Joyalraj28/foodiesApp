@@ -21,11 +21,18 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 type Props = NativeStackScreenProps<RootStackParmList, "ForgotPassword">;
 
+/**
+ * FORGOT PASSWORD SCREEN
+ *
+ * Allows users to request a password reset email from Firebase Auth.
+ * Practical for users who lose access to their accounts.
+ */
 const ForgotPasswordScreen = ({ route, navigation }: Props) => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
-  const { resetPassword } = useAuth();
+  const { resetPassword } = useAuth(); // Auth hook for password reset
 
+  // Trigger reset email
   const handleResetPassword = async () => {
     if (!email) {
       Alert.alert("Error", "Please enter your email address");
@@ -40,7 +47,7 @@ const ForgotPasswordScreen = ({ route, navigation }: Props) => {
       Alert.alert("Success", "Password reset email sent! Check your inbox.", [
         {
           text: "OK",
-          onPress: () => navigation.goBack(),
+          onPress: () => navigation.goBack(), // Go back to Login on success
         },
       ]);
     } else {
@@ -49,13 +56,20 @@ const ForgotPasswordScreen = ({ route, navigation }: Props) => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.headerContainer}>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: COLORS.background }]}
+    >
+      {/* Header with simple Back checkmark/arrow */}
+      <View
+        style={[styles.headerContainer, { backgroundColor: COLORS.background }]}
+      >
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.backButtonText}>←</Text>
+          <Text style={[styles.backButtonText, { color: COLORS.primary }]}>
+            ←
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -67,22 +81,37 @@ const ForgotPasswordScreen = ({ route, navigation }: Props) => {
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
         >
+          {/* Visual Header */}
           <View style={styles.logoContainer}>
             <Image
               source={require("../../assets/images/icon.png")}
               style={styles.logoImage}
             />
-            <Text style={styles.title}>Forgot Password?</Text>
-            <Text style={styles.subtitle}>
+            <Text style={[styles.title, { color: COLORS.text }]}>
+              Forgot Password?
+            </Text>
+            <Text style={[styles.subtitle, { color: COLORS.textSecondary }]}>
               Enter your email and we'll send you a link to reset your password.
             </Text>
           </View>
 
-          <View style={styles.formContainer}>
+          {/* Reset Request Form */}
+          <View
+            style={[styles.formContainer, { backgroundColor: COLORS.card }]}
+          >
             <View style={styles.inputContainer}>
-              <Text style={styles.label}>Email Address</Text>
+              <Text style={[styles.label, { color: COLORS.text }]}>
+                Email Address
+              </Text>
               <TextInput
-                style={styles.input}
+                style={[
+                  styles.input,
+                  {
+                    color: COLORS.text,
+                    borderColor: COLORS.border,
+                    backgroundColor: COLORS.background,
+                  },
+                ]}
                 placeholder="Enter your registered email"
                 placeholderTextColor={COLORS.textSecondary || "#999"}
                 value={email}
@@ -98,6 +127,7 @@ const ForgotPasswordScreen = ({ route, navigation }: Props) => {
               style={[
                 styles.resetButton,
                 loading && styles.resetButtonDisabled,
+                { backgroundColor: COLORS.primary },
               ]}
               onPress={handleResetPassword}
               disabled={loading}
@@ -114,7 +144,9 @@ const ForgotPasswordScreen = ({ route, navigation }: Props) => {
               onPress={() => navigation.navigate(ScreenName.LoginScreen, {})}
               disabled={loading}
             >
-              <Text style={styles.loginLinkText}>Back to Login</Text>
+              <Text style={[styles.loginLinkText, { color: COLORS.primary }]}>
+                Back to Login
+              </Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

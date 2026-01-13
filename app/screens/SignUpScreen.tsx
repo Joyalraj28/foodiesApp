@@ -20,6 +20,12 @@ import {
 
 type Props = NativeStackScreenProps<RootStackParmList, ScreenName.SignUpScreen>;
 
+/**
+ * SIGN UP SCREEN
+ *
+ * Allows new users to create an account.
+ * It creates a Firebase Auth user and a corresponding profile in Firestore.
+ */
 const SignUpScreen = ({ route, navigation }: Props) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,11 +33,12 @@ const SignUpScreen = ({ route, navigation }: Props) => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { signup, updateUserName } = useAuth();
-  const { setDocument } = useFirestore();
+  const { signup, updateUserName } = useAuth(); // Auth hook for registration
+  const { setDocument } = useFirestore(); // Firestore hook to save profile
 
+  // Handle Account Creation
   const handleSignUp = async () => {
-    // Validation
+    // Basic field validation
     if (!name || !email || !password || !confirmPassword) {
       Alert.alert("Error", "Please fill in all fields");
       return;
@@ -53,10 +60,10 @@ const SignUpScreen = ({ route, navigation }: Props) => {
     const result = await signup(email, password);
 
     if (result.success && result.user) {
-      // Step 1.5: Update display name
+      // Step 1.5: Set the user's display name
       await updateUserName(name);
 
-      // Step 2: Save user profile data to Firestore
+      // Step 2: Save extra user profile data to Firestore
       const userProfile = {
         name,
         email,
@@ -76,12 +83,12 @@ const SignUpScreen = ({ route, navigation }: Props) => {
           },
         ]);
       } else {
+        // Even if DB save fails, user is logged in
         Alert.alert(
           "Warning",
           `Account created but profile save failed: ${
             dbResult.error || "Unknown error"
-          }.
-          Please update your profile later.`
+          }. Please update your profile later.`
         );
         navigation.replace(ScreenName.MainTabs, {});
       }
@@ -93,7 +100,7 @@ const SignUpScreen = ({ route, navigation }: Props) => {
 
   return (
     <KeyboardAvoidingView
-      style={styles.container}
+      style={[styles.container, { backgroundColor: COLORS.background }]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
@@ -102,15 +109,25 @@ const SignUpScreen = ({ route, navigation }: Props) => {
       >
         <View style={styles.logoContainer}>
           <Text style={styles.logoText}>🍽️</Text>
-          <Text style={styles.title}>Create Account</Text>
-          <Text style={styles.subtitle}>Sign up to get started</Text>
+          <Text style={[styles.title, { color: COLORS.text }]}>
+            Create Account
+          </Text>
+          <Text style={[styles.subtitle, { color: COLORS.textSecondary }]}>
+            Sign up to get started
+          </Text>
         </View>
 
-        <View style={styles.formContainer}>
+        {/* Sign Up Form */}
+        <View style={[styles.formContainer, { backgroundColor: COLORS.card }]}>
           <View style={styles.inputContainer}>
-            <Text style={styles.label}>Full Name</Text>
+            <Text style={[styles.label, { color: COLORS.text }]}>
+              Full Name
+            </Text>
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                { color: COLORS.text, borderColor: COLORS.border },
+              ]}
               placeholder="Enter your name"
               placeholderTextColor={COLORS.textSecondary || "#999"}
               value={name}
@@ -121,9 +138,12 @@ const SignUpScreen = ({ route, navigation }: Props) => {
           </View>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.label}>Email</Text>
+            <Text style={[styles.label, { color: COLORS.text }]}>Email</Text>
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                { color: COLORS.text, borderColor: COLORS.border },
+              ]}
               placeholder="Enter your email"
               placeholderTextColor={COLORS.textSecondary || "#999"}
               value={email}
@@ -136,9 +156,12 @@ const SignUpScreen = ({ route, navigation }: Props) => {
           </View>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.label}>Password</Text>
+            <Text style={[styles.label, { color: COLORS.text }]}>Password</Text>
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                { color: COLORS.text, borderColor: COLORS.border },
+              ]}
               placeholder="Create a password (min 6 characters)"
               placeholderTextColor={COLORS.textSecondary || "#999"}
               value={password}
@@ -151,9 +174,14 @@ const SignUpScreen = ({ route, navigation }: Props) => {
           </View>
 
           <View style={styles.inputContainer}>
-            <Text style={styles.label}>Confirm Password</Text>
+            <Text style={[styles.label, { color: COLORS.text }]}>
+              Confirm Password
+            </Text>
             <TextInput
-              style={styles.input}
+              style={[
+                styles.input,
+                { color: COLORS.text, borderColor: COLORS.border },
+              ]}
               placeholder="Re-enter your password"
               placeholderTextColor={COLORS.textSecondary || "#999"}
               value={confirmPassword}
@@ -169,6 +197,7 @@ const SignUpScreen = ({ route, navigation }: Props) => {
             style={[
               styles.signUpButton,
               loading && styles.signUpButtonDisabled,
+              { backgroundColor: COLORS.primary },
             ]}
             onPress={handleSignUp}
             disabled={loading}
@@ -181,12 +210,16 @@ const SignUpScreen = ({ route, navigation }: Props) => {
           </TouchableOpacity>
 
           <View style={styles.loginContainer}>
-            <Text style={styles.loginText}>Already have an account? </Text>
+            <Text style={[styles.loginText, { color: COLORS.textSecondary }]}>
+              Already have an account?{" "}
+            </Text>
             <TouchableOpacity
               onPress={() => navigation.navigate(ScreenName.LoginScreen, {})}
               disabled={loading}
             >
-              <Text style={styles.loginLink}>Login</Text>
+              <Text style={[styles.loginLink, { color: COLORS.primary }]}>
+                Login
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

@@ -1,5 +1,6 @@
 import { RootStackParmList } from "@/constants/RootStackParmList";
-import { COLORS, RADIUS, SPACING } from "@/constants/theme";
+import { RADIUS, SPACING } from "@/constants/theme";
+import { useTheme } from "@/context/ThemeContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useOrderHook } from "@/hooks/useOrderHook";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -16,16 +17,24 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 type Props = NativeStackScreenProps<RootStackParmList, "OrderHistory">;
 
+/**
+ * ORDER HISTORY SCREEN
+ *
+ * Shows a list of all past orders placed by the user.
+ * It fetches data from Firestore and displays date, items, status, and total price.
+ */
 const OrderHistoryScreen = ({ navigation }: Props) => {
   const [orders, setOrders] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const { user } = useAuth();
-  const { getUserOrders } = useOrderHook();
+  const { user } = useAuth(); // Current logged-in user
+  const { getUserOrders } = useOrderHook(); // Hook to fetch orders
+  const { colors } = useTheme(); // Theme colors
 
   useEffect(() => {
     loadOrders();
   }, [user]);
 
+  // Load orders from Firebase
   const loadOrders = async () => {
     if (!user) {
       setLoading(false);
@@ -43,9 +52,9 @@ const OrderHistoryScreen = ({ navigation }: Props) => {
     setLoading(false);
   };
 
+  // Helper to format date nicely
   const formatDate = (date: any) => {
     if (!date) return "";
-    // Handle Firestore timestamp
     const d = date.seconds ? new Date(date.seconds * 1000) : new Date(date);
     return (
       d.toLocaleDateString() +
@@ -55,22 +64,35 @@ const OrderHistoryScreen = ({ navigation }: Props) => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top"]}>
-      <View style={styles.header}>
+    <SafeAreaView
+      style={[styles.safeArea, { backgroundColor: colors.background }]}
+      edges={["top"]}
+    >
+      {/* Header */}
+      <View
+        style={[
+          styles.header,
+          { backgroundColor: colors.card, borderBottomColor: colors.border },
+        ]}
+      >
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backText}>Back</Text>
+          <Text style={[styles.backText, { color: colors.tint }]}>Back</Text>
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>My Orders</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>
+          My Orders
+        </Text>
         <View style={{ width: 40 }} />
       </View>
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.tint} />
         </View>
       ) : orders.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>No orders found.</Text>
+          <Text style={[styles.emptyText, { color: colors.tabIconDefault }]}>
+            No orders found.
+          </Text>
         </View>
       ) : (
         <FlatList
@@ -78,13 +100,16 @@ const OrderHistoryScreen = ({ navigation }: Props) => {
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.listContent}
           renderItem={({ item }) => (
-            <View style={styles.orderCard}>
+            // Individual Order Card
+            <View style={[styles.orderCard, { backgroundColor: colors.card }]}>
               <View style={styles.orderHeader}>
                 <View>
-                  <Text style={styles.orderDate}>
+                  <Text
+                    style={[styles.orderDate, { color: colors.tabIconDefault }]}
+                  >
                     {formatDate(item.createdAt)}
                   </Text>
-                  <Text style={styles.orderUser}>
+                  <Text style={[styles.orderUser, { color: colors.tint }]}>
                     {item.userName || "Unknown User"}
                   </Text>
                 </View>
@@ -109,17 +134,25 @@ const OrderHistoryScreen = ({ navigation }: Props) => {
 
               <View style={styles.itemsList}>
                 {item.items.map((cartItem: any, index: number) => (
-                  <Text key={index} style={styles.itemText} numberOfLines={1}>
+                  <Text
+                    key={index}
+                    style={[styles.itemText, { color: colors.text }]}
+                    numberOfLines={1}
+                  >
                     {cartItem.qty}x {cartItem.name}
                   </Text>
                 ))}
               </View>
 
-              <View style={styles.divider} />
+              <View
+                style={[styles.divider, { backgroundColor: colors.border }]}
+              />
 
               <View style={styles.orderFooter}>
-                <Text style={styles.totalLabel}>Total</Text>
-                <Text style={styles.totalAmount}>
+                <Text style={[styles.totalLabel, { color: colors.text }]}>
+                  Total
+                </Text>
+                <Text style={[styles.totalAmount, { color: colors.price }]}>
                   ${item.totalAmount?.toFixed(2)}
                 </Text>
               </View>
@@ -136,20 +169,16 @@ export default OrderHistoryScreen;
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: COLORS.background,
   },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     padding: SPACING.md,
-    backgroundColor: COLORS.card,
     borderBottomWidth: 1,
-    borderBottomColor: "#eee",
   },
   backText: {
     fontSize: 16,
-    color: COLORS.primary,
   },
   headerTitle: {
     fontSize: 18,
@@ -167,13 +196,11 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: "#888",
   },
   listContent: {
     padding: SPACING.md,
   },
   orderCard: {
-    backgroundColor: COLORS.card,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
     marginBottom: SPACING.md,
@@ -191,12 +218,10 @@ const styles = StyleSheet.create({
   },
   orderDate: {
     fontSize: 14,
-    color: "#666",
     marginBottom: 2,
   },
   orderUser: {
     fontSize: 12,
-    color: COLORS.primary,
     fontWeight: "500",
   },
   statusBadge: {
@@ -215,12 +240,10 @@ const styles = StyleSheet.create({
   },
   itemText: {
     fontSize: 14,
-    color: COLORS.text,
     marginBottom: 2,
   },
   divider: {
     height: 1,
-    backgroundColor: "#eee",
     marginBottom: 10,
   },
   orderFooter: {
@@ -235,6 +258,5 @@ const styles = StyleSheet.create({
   totalAmount: {
     fontSize: 16,
     fontWeight: "bold",
-    color: COLORS.primary,
   },
 });

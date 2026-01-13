@@ -1,73 +1,83 @@
 import { RootStackParmList } from "@/constants/RootStackParmList";
 import ScreenName from "@/constants/ScreenName";
-import { COLORS, RADIUS, SPACING } from "@/constants/theme";
+import { RADIUS, SPACING } from "@/constants/theme";
+import { useTheme } from "@/context/ThemeContext";
 import { useFirestore } from "@/hooks/useFirestore";
-import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { useEffect, useState } from "react";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import React, { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
   FlatList,
   Image,
+  RefreshControl,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 
-//Parmetter types
-type Props = NativeStackScreenProps<RootStackParmList, ScreenName.HomeScreen>;
-
-// Assuming Category type is defined elsewhere or will be added.
-// For now, using a placeholder if not explicitly defined.
-type Category = {
-  name: string;
-  image: string;
-  // Add other properties if known
-};
-
 /**
- * Home screen:
- * - Shows categories
- * - Navigates to food list on tap
+ * HOME SCREEN
+ *
+ * This is the first screen users see. It displays categories of food.
+ * Users can tap on a category to see the food items available in it.
  */
-const HomeScreen = ({ navigation }: Props) => {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const { useCollectionListener } = useFirestore();
+export default function HomeScreen() {
+  const { colors } = useTheme(); // Get current theme colors (Dark/Light)
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParmList>>();
+
+  // List of food categories (Pizza, Burger, etc.)
+  const { getAllDocuments } = useFirestore();
+  const [categories, setCategories] = useState<any[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await loadCategories();
+    setRefreshing(false);
+  };
 
   useEffect(() => {
-    // Real-time listener using hook
-    const unsubscribe = useCollectionListener("categories", (data) => {
-      setCategories(data as Category[]);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
+    loadCategories();
   }, []);
 
-  if (loading) {
-    return (
-      <View
-        style={[
-          styles.container,
-          { justifyContent: "center", alignItems: "center" },
-        ]}
-      >
-        <ActivityIndicator size="large" color={COLORS.primary} />
-      </View>
-    );
-  }
+  const loadCategories = async () => {
+    try {
+      console.log("Fetching categories...");
+      const result = await getAllDocuments("categories"); // Try plural 'categories' first, common convention
+      console.log("Fetch result:", result);
+
+      if (result.success && result.data && result.data.length > 0) {
+        setCategories(result.data);
+      } else {
+        // Fallback or retry with 'category' if 'categories' failed/empty
+        const resultSingular = await getAllDocuments("category");
+        console.log("Fetch result (singular):", resultSingular);
+        if (resultSingular.success && resultSingular.data) {
+          setCategories(resultSingular.data);
+        }
+      }
+    } catch (e) {
+      console.error("Error loading categories:", e);
+    }
+  };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
       <FlatList
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
         data={categories}
-        numColumns={2}
+        keyExtractor={(item) => item.name}
+        numColumns={2} // Show 2 cards per row
+        showsVerticalScrollIndicator={false}
         columnWrapperStyle={{ justifyContent: "space-between" }}
-        keyExtractor={(item) => item.name} // Using name as ID based on seed logic
         renderItem={({ item }) => (
+          // Category Card
           <TouchableOpacity
-            style={styles.card}
+            style={[styles.card, { backgroundColor: colors.card }]}
             onPress={() =>
               navigation.navigate(ScreenName.FoodListScreen, {
                 categoryName: item.name,
@@ -75,24 +85,22 @@ const HomeScreen = ({ navigation }: Props) => {
             }
           >
             <Image source={{ uri: item.image }} style={styles.image} />
-            <Text style={styles.title}>{item.name}</Text>
+            <Text style={[styles.title, { color: colors.text }]}>
+              {item.name}
+            </Text>
           </TouchableOpacity>
         )}
       />
     </View>
   );
-};
-
-export default HomeScreen;
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
     padding: SPACING.md,
   },
   card: {
-    backgroundColor: COLORS.card,
     width: "48%",
     borderRadius: RADIUS.md,
     marginBottom: SPACING.md,
@@ -101,7 +109,8 @@ const styles = StyleSheet.create({
   },
   image: {
     width: "100%",
-    height: 100,
+    height: 120,
+    resizeMode: "cover",
   },
   title: {
     padding: SPACING.sm,

@@ -33,4 +33,7 @@ export type RootStackParmList = {
   Checkout: { total: number };
   OrderHistory: {};
   OrderSuccess: {};
+  About: {};
+  LegalContent: { type: "about" | "help" };
+  Settings: {};
 };

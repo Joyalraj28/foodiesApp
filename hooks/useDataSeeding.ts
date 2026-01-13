@@ -1,5 +1,11 @@
 import { db } from "@/config/firebase.config";
-import { doc, setDoc } from "firebase/firestore";
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  setDoc,
+} from "firebase/firestore";
 
 export const useDataSeeding = () => {
   const seedFromJSON = async () => {
@@ -30,7 +36,32 @@ export const useDataSeeding = () => {
     }
   };
 
+  const deleteSeededData = async () => {
+    try {
+      // 1. Delete Categories
+      const categoriesSnap = await getDocs(collection(db, "categories"));
+      for (const docSnap of categoriesSnap.docs) {
+        await deleteDoc(doc(db, "categories", docSnap.id));
+      }
+
+      // 2. Delete Foods
+      const foodsSnap = await getDocs(collection(db, "foods"));
+      for (const docSnap of foodsSnap.docs) {
+        await deleteDoc(doc(db, "foods", docSnap.id));
+      }
+
+      return {
+        success: true,
+        message: "Successfully deleted categories and foods",
+      };
+    } catch (error: any) {
+      console.error("useDataSeeding.deleteSeededData error:", error);
+      return { success: false, error: error.message };
+    }
+  };
+
   return {
     seedFromJSON,
+    deleteSeededData,
   };
 };

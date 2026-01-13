@@ -57,6 +57,20 @@ export const useFirestore = () => {
     }
   };
 
+  const getAllDocuments = async (collectionName: string) => {
+    try {
+      const querySnapshot = await getDocs(collection(db, collectionName));
+      const data = querySnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      return { success: true, data };
+    } catch (error: any) {
+      console.error(`getAllDocuments (${collectionName}) error:`, error);
+      return { success: false, error: error.message };
+    }
+  };
+
   // Real-time listener for a collection
   const useCollectionListener = (
     collectionName: string,
@@ -105,5 +119,6 @@ export const useFirestore = () => {
     getDocument,
     useCollectionListener, // Hook-like function but safe to call inside effects if dependency managed manually or used outside
     queryCollection,
+    getAllDocuments,
   };
 };

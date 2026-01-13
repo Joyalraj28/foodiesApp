@@ -8,31 +8,46 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 type Props = NativeStackScreenProps<RootStackParmList, "OrderSuccess">;
 
+/**
+ * ORDER SUCCESS SCREEN
+ *
+ * Displayed after a successful order placement.
+ * Congratulates the user and provides links to view orders or return home.
+ */
 const OrderSuccessScreen = ({ navigation }: Props) => {
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: COLORS.background }]}
+    >
       <View style={styles.content}>
+        {/* Success Icon */}
         <View style={styles.iconContainer}>
           <Text style={styles.icon}>🎉</Text>
         </View>
 
-        <Text style={styles.title}>Order Placed!</Text>
-        <Text style={styles.message}>
+        <Text style={[styles.title, { color: COLORS.text }]}>
+          Order Placed!
+        </Text>
+        <Text style={[styles.message, { color: COLORS.textSecondary }]}>
           Your order has been placed successfully and is being processed.
         </Text>
 
+        {/* Link to Order History */}
         <TouchableOpacity
-          style={styles.viewOrderBtn}
+          style={[styles.viewOrderBtn, { backgroundColor: COLORS.primary }]}
           onPress={() => navigation.replace(ScreenName.OrderHistoryScreen, {})}
         >
           <Text style={styles.viewOrderText}>View My Orders</Text>
         </TouchableOpacity>
 
+        {/* Link back to Home */}
         <TouchableOpacity
           style={styles.homeBtn}
           onPress={() => navigation.popToTop()}
         >
-          <Text style={styles.homeText}>Back to Home</Text>
+          <Text style={[styles.homeText, { color: COLORS.primary }]}>
+            Back to Home
+          </Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
