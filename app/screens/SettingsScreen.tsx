@@ -19,6 +19,19 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 type Props = NativeStackScreenProps<RootStackParmList, "Settings">;
 
+/**
+ * Settings Screen Component
+ *
+ * Provides configuration options for the application.
+ *
+ * Features:
+ * - Toggle Dark/Light theme (persisted via ThemeContext).
+ * - Developer Mode: Hidden toggle to enable advanced features like data seeding.
+ * - Data Seeding: Tools to bulk import/remove sample data (only visible in Developer Mode).
+ *
+ * @param {Props} props - Navigation props.
+ * @returns {JSX.Element} The rendered Settings screen.
+ */
 const SettingsScreen = ({ navigation }: Props) => {
   const { isDark, toggleTheme, colors } = useTheme();
   const { seedFromJSON, deleteSeededData } = useDataSeeding();
@@ -26,11 +39,13 @@ const SettingsScreen = ({ navigation }: Props) => {
   const [addSeedLoading, setAddSeedLoading] = useState(false);
   const [removeSeedLoading, setRemoveSeedLoading] = useState(false);
 
-
   React.useEffect(() => {
     loadDeveloperMode();
   }, []);
 
+  /**
+   * Loads the saved Developer Mode preference from AsyncStorage on mount.
+   */
   const loadDeveloperMode = async () => {
     try {
       console.log("Loading developer mode...");
@@ -55,6 +70,10 @@ const SettingsScreen = ({ navigation }: Props) => {
     }
   };
 
+  /**
+   * Triggers the data seeding process.
+   * WARNING: This can overwrite existing data.
+   */
   const handleSeedData = async () => {
     Alert.alert(
       "Seed Data",

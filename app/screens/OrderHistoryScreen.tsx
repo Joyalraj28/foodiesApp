@@ -18,10 +18,14 @@ import { SafeAreaView } from "react-native-safe-area-context";
 type Props = NativeStackScreenProps<RootStackParmList, "OrderHistory">;
 
 /**
- * ORDER HISTORY SCREEN
+ * Order History Screen Component
  *
- * Shows a list of all past orders placed by the user.
- * It fetches data from Firestore and displays date, items, status, and total price.
+ * Displays a list of all past orders placed by the currently logged-in user.
+ * It strictly fetches data from Firestore filtering by the user's unique ID.
+ * Each order card shows the date, the user's name (snapshot at time of order), status, items, and total price.
+ *
+ * @param {Props} props - Navigation props.
+ * @returns {JSX.Element} The rendered Order History screen.
  */
 const OrderHistoryScreen = ({ navigation }: Props) => {
   const [orders, setOrders] = useState<any[]>([]);
@@ -34,7 +38,10 @@ const OrderHistoryScreen = ({ navigation }: Props) => {
     loadOrders();
   }, [user]);
 
-  // Load orders from Firebase
+  /**
+   * Asynchronously loads the current user's orders from Firestore.
+   * Sets the loading state while fetching and updates the orders state with the result.
+   */
   const loadOrders = async () => {
     if (!user) {
       setLoading(false);
@@ -52,7 +59,12 @@ const OrderHistoryScreen = ({ navigation }: Props) => {
     setLoading(false);
   };
 
-  // Helper to format date nicely
+  /**
+   * Formats a raw timestamp (Firestore Timestamp or Date string) into a readable string.
+   *
+   * @param {any} date - The date object or timestamp from Firestore.
+   * @returns {string} Formatted date string (e.g., "1/1/2026 10:00 AM").
+   */
   const formatDate = (date: any) => {
     if (!date) return "";
     const d = date.seconds ? new Date(date.seconds * 1000) : new Date(date);

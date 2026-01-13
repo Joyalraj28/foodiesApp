@@ -21,10 +21,19 @@ import {
 type Props = NativeStackScreenProps<RootStackParmList, ScreenName.SignUpScreen>;
 
 /**
- * SIGN UP SCREEN
+ * Sign Up Screen Component
  *
- * Allows new users to create an account.
- * It creates a Firebase Auth user and a corresponding profile in Firestore.
+ * Facilitates the registration of new users.
+ *
+ * Key Features:
+ * - Collects user details: Name, Email, Password.
+ * - Validates input fields (password matching, length).
+ * - Creates a Firebase Authentication user.
+ * - Creates a corresponding 'user' document in Firestore with additional profile data.
+ * - Handles navigation to the Main Tab stack upon success.
+ *
+ * @param {Props} props - Navigation props.
+ * @returns {JSX.Element} The rendered Sign Up screen.
  */
 const SignUpScreen = ({ route, navigation }: Props) => {
   const [name, setName] = useState("");
@@ -37,6 +46,15 @@ const SignUpScreen = ({ route, navigation }: Props) => {
   const { setDocument } = useFirestore(); // Firestore hook to save profile
 
   // Handle Account Creation
+  /**
+   * Handles the account creation process.
+   *
+   * 1. Validates form inputs.
+   * 2. Calls `signup` from useAuth to create the Firebase Auth user.
+   * 3. Updates the user's display name.
+   * 4. Creates a user profile document in Firestore via `setDocument`.
+   * 5. Navigates to the main app on success.
+   */
   const handleSignUp = async () => {
     // Basic field validation
     if (!name || !email || !password || !confirmPassword) {

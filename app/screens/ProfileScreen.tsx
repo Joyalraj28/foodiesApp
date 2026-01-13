@@ -29,11 +29,14 @@ type Props = CompositeScreenProps<
 >;
 
 /**
- * Profile screen:
- * - User information
- * - Account settings
- * - Order history
- * - Logout functionality
+ * Profile Screen Component
+ *
+ * Displays user profile information, allows editing of the specific user details (name),
+ * provides navigation to other account-related screens (Order History, Settings, Help),
+ * and handles user logout.
+ *
+ * @param {Props} props - Navigation props for the screen.
+ * @returns {JSX.Element} The rendered Profile screen.
  */
 const Profile = ({ navigation }: Props) => {
   const [userProfile, setUserProfile] = useState<any>(null);
@@ -45,7 +48,10 @@ const Profile = ({ navigation }: Props) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState("");
 
-  // Load user profile on mount
+  /**
+   * Effect hook to fetch and load user profile data from Firestore on component mount
+   * or when the user authentication state changes.
+   */
   useEffect(() => {
     const fetchUserProfile = async () => {
       if (!user) {
@@ -74,6 +80,14 @@ const Profile = ({ navigation }: Props) => {
     fetchUserProfile();
   }, [user]);
 
+  /**
+   * Toggles the editing state and saves changes to the user's profile.
+   *
+   * If currently editing, it validates the input name, updates the Display Name in Firebase Auth,
+   * updates the user document in Firestore, and then exits editing mode.
+   *
+   * @returns {Promise<void>}
+   */
   const handleEditToggle = async () => {
     if (isEditing) {
       // Save changes
@@ -109,6 +123,11 @@ const Profile = ({ navigation }: Props) => {
     }
   };
 
+  /**
+   * Handles the user logout process.
+   * Displays a confirmation alert before proceeding with the logout action.
+   * Upon confirmation, calls the logout hook and navigates the user to the Login screen.
+   */
   const handleLogout = async () => {
     Alert.alert(
       "Logout",

@@ -22,6 +22,10 @@ const Stack = createNativeStackNavigator<RootStackParmList>();
 const Tab = createBottomTabNavigator<TabParamList>();
 
 // Home Tab Stack Navigator
+/**
+ * Navigator for the Home Tab.
+ * Manages navigation between Categories (Home) and the Food List.
+ */
 function HomeTabNavigator() {
   return (
     <Stack.Navigator>
@@ -40,6 +44,13 @@ function HomeTabNavigator() {
 }
 
 // Main Bottom Tab Navigator
+/**
+ * Root Layout Component
+ *
+ * The entry point for the application's navigation structure.
+ * Sets up global providers (SafeArea, Theme, Cart) and the main stack navigator.
+ * Also handles hardware back button behavior on Android.
+ */
 export default function RootLayout() {
   useEffect(() => {
     if (Platform.OS !== "android") return;
@@ -69,6 +80,10 @@ export default function RootLayout() {
   );
 }
 
+/**
+ * Main Stack Navigator
+ * Defines all the screens available in the app and their transition behavior.
+ */
 function RootLayoutNav() {
   return (
     <CartProvider>
@@ -120,6 +135,11 @@ function RootLayoutNav() {
   );
 }
 
+/**
+ * Main Tab Navigator
+ * Displays the bottom tab bar with access to Home, Cart, and Profile.
+ * Shows a badge on the Cart icon if items exist.
+ */
 function MainTabs() {
   const { cart } = useContext(CartContext);
   const { colors } = useTheme();

@@ -1,7 +1,20 @@
 import { db } from "@/config/firebase.config";
 import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
 
+/**
+ * Custom hook for Order Management.
+ * Handles creating new orders and retrieving order history from Firestore.
+ *
+ * @returns {Object} Order management methods.
+ */
 export const useOrderHook = () => {
+  /**
+   * Places a new order in Firestore.
+   * Adds a timestamp and initial status 'placed'.
+   *
+   * @param {any} orderData - The order details (items, total, address, etc.).
+   * @returns {Promise<{success: boolean, id?: string, error?: string}>} Result with new Order ID.
+   */
   const placeOrder = async (orderData: any) => {
     try {
       // Create new document in "orders" collection with auto-generated ID
@@ -17,6 +30,13 @@ export const useOrderHook = () => {
     }
   };
 
+  /**
+   * Fetches all orders for a specific user.
+   * Orders are sorted client-side by date (newest first) to avoid complex Firestore index requirements during development.
+   *
+   * @param {string} userId - The unique ID of the user.
+   * @returns {Promise<{success: boolean, data?: any[], error?: string}>} List of orders.
+   */
   const getUserOrders = async (userId: string) => {
     try {
       const q = query(collection(db, "orders"), where("userId", "==", userId));
