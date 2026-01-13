@@ -12,14 +12,41 @@ A modern food ordering mobile application built with React Native and Expo. This
 - **Developer Mode**: A hidden setting to enable data seeding and debugging tools for developers.
 - **Persistent Settings**: User preferences like Theme and Developer Mode are saved using `AsyncStorage`.
 
-## Tech Stack
+## Screenshots
 
-- **Framework**: React Native with Expo (SDK 51+)
-- **Language**: TypeScript for better developer experience.
-- **Backend**: Firebase (Firestore for data, Auth for users).
-- **State Management**: React Context (Auth, Cart, Theme).
-- **Navigation**: Native Stack and Bottom Tabs integration.
-- **Styling**: Dynamic theme-based styling with centralized constants.
+|                  Home Screen                  |                   Food Details                    |
+| :-------------------------------------------: | :-----------------------------------------------: |
+| ![Home Screen](./assets/screenshots/home.png) | ![Food Details](./assets/screenshots/details.png) |
+|              **Cart & Checkout**              |                 **Order History**                 |
+|    ![Cart](./assets/screenshots/cart.png)     |    ![Orders](./assets/screenshots/orders.png)     |
+|            **Profile & Settings**             |                   **Dark Mode**                   |
+| ![Profile](./assets/screenshots/profile.png)  |  ![Dark Mode](./assets/screenshots/darkmode.png)  |
+
+## Tech Stack & Libraries
+
+### Core Framework
+
+- **[React Native](https://reactnative.dev/)**: Mobile app framework.
+- **[Expo](https://expo.dev/)** (SDK 51+): Platform for making universal native apps.
+- **[TypeScript](https://www.typescriptlang.org/)**: Typed JavaScript for safer code.
+
+### Navigation
+
+- **[Expo Router](https://docs.expo.dev/router/introduction/)**: File-based routing (v6).
+- **[@react-navigation/native-stack](https://reactnavigation.org/docs/native-stack-navigator)**: Native stack navigator.
+- **[@react-navigation/bottom-tabs](https://reactnavigation.org/docs/bottom-tab-navigator)**: Bottom tab bar.
+
+### Backend & Data
+
+- **[Firebase](https://firebase.google.com/)**:
+  - **Authentication**: User management.
+  - **Firestore**: NoSQL database for products and orders.
+- **[@react-native-async-storage/async-storage](https://react-native-async-storage.github.io/async-storage/)**: Local storage for user preferences.
+
+### UI & Styling
+
+- **[@expo/vector-icons](https://icons.expo.fyi/)**: Icon set (Ionicons).
+- **[Context API](https://react.dev/reference/react/createContext)**: State management for Auth, Cart, and Theme.
 
 ## Project Structure
 
@@ -43,52 +70,68 @@ app/
 
 ### Prerequisites
 
-- Node.js (v18+)
-- Expo Go app on your phone or an Emulator (Android/iOS)
-- Firebase Project (Configured in `.env`)
+- **Node.js** (v18 or newer)
+- **Expo Go** app installed on your physical device (Android/iOS) OR an Android Emulator / iOS Simulator.
+- **Firebase Project**: You need a Firebase project with Auth (Email/Password) and Firestore enabled.
 
 ### Installation & Launch
 
-1. **Install Dependencies**: `npm install`
-2. **Setup Environment**: Create a `.env` file from the template provided below.
-3. **Launch Project**: `npx expo start`
+1.  **Clone the repository:**
+
+    ```bash
+    git clone <repository-url>
+    cd foodiesApp
+    ```
+
+2.  **Install Dependencies:**
+
+    ```bash
+    npm install
+    ```
+
+3.  **Setup Environment:**
+    Create a `.env` file in the root directory and add your Firebase credentials:
+
+    ```env
+    EXPO_PUBLIC_FIREBASE_API_KEY=your_key
+    EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_domain
+    EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_id
+    EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_bucket
+    EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_id
+    EXPO_PUBLIC_FIREBASE_APP_ID=your_app_id
+    ```
+
+4.  **Launch the App:**
+    ```bash
+    npx expo start
+    ```
+    - Scan the QR code with Expo Go (Android) or Camera (iOS).
+    - Press `a` to run on Android Emulator.
+    - Press `i` to run on iOS Simulator.
+    - Press `w` to run in Web Browser.
 
 ## Scripts
 
-- `npm start` - Start the Expo development server
-- `npm run reset-project` - Reset to a fresh Expo project
-- `npm run android` - Run on Android emulator
-- `npm run ios` - Run on iOS simulator
-- `npm run web` - Run on web browser
-
-## Configuration (.env)
-
-Create a `.env` file in the root directory:
-
-```env
-EXPO_PUBLIC_FIREBASE_API_KEY=your_key
-EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_domain
-EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_id
-EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_bucket
-EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_id
-EXPO_PUBLIC_FIREBASE_APP_ID=your_app_id
-```
+- `npm start`: Start the Expo development server.
+- `npm run reset-project`: Reset to a fresh Expo project state (wipes data).
+- `npm run lint`: Run ESLint to check for code quality issues.
+- `npx tsc`: Check for TypeScript errors.
 
 ## Testing & Data Seeding
 
-The app includes a robust data seeding tool to help you get started quickly.
+The app includes a built-in **Data Seeding** tool for developers.
 
-1. **Enable Developer Mode**: Go to **Profile -> Settings** and toggle **Developer Mode**.
-2. **Import Data**: Return to the **Profile** screen. A new "Developer Tools" section will appear.
-3. **Seed Database**: Tap **Seed All Data** to populate Firestore with sample categories and food items.
+1.  **Enable Developer Mode**: Go to **Profile -> Settings** and toggle **Developer Mode**.
+2.  **Access Tools**: Return to the **Profile** screen. A "Developer Tools" section will appear.
+3.  **Seed Data**: Tap **Seed All Data** to automatically populate Firestore with sample categories and food items.
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+1.  Fork the repository
+2.  Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3.  Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4.  Push to the branch (`git push origin feature/AmazingFeature`)
+5.  Open a Pull Request
 
 ---
 
